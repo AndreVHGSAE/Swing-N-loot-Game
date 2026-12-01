@@ -8,12 +8,15 @@ public class EnergyRegain : MonoBehaviour
     public bool isGone = false;
     public float RespawnTimer = 2;
     public float RespawnTimerCounter;
-    
+
+    [SerializeField] private AudioSource CollectAudio;
+
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.tag == "Player" && !isGone)
         {
             collision.gameObject.GetComponent<PlayerController>().energy += value;
+            CollectAudio.Play();
             isGone = true;
         }
     }

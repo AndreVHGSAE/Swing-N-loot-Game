@@ -11,6 +11,8 @@ public class Graple : MonoBehaviour
     public bool reachedTarget = false;
     public bool returning = false;
 
+    [SerializeField] private AudioSource ShootAudio;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -27,7 +29,7 @@ public class Graple : MonoBehaviour
                 player.rb.gravityScale = player.gravityScale;
                 Destroy(this.gameObject);
             }
-            rb.linearVelocity = new Vector2(-rb.linearVelocity.x, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(-rb.linearVelocity.x, -rb.linearVelocity.y);
             reachTime = 0.3f;
             returning = true;
         }
@@ -36,6 +38,7 @@ public class Graple : MonoBehaviour
     public void Init(PlayerController p_PLayer)
     {
         player = p_PLayer;
+        ShootAudio.Play();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

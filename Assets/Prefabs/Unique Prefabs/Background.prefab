@@ -104,6 +104,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867735a54064ec54ea72d18421fedc66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  player: {fileID: 0}
+  player: {fileID: 1734486870827953632, guid: bd314a93c020584489c22255f44f3a13, type: 3}
   Xoffset: 1.05
   Yoffset: 1.01
