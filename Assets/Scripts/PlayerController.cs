@@ -67,7 +67,7 @@ public class PlayerController : MonoBehaviour
         UIScript.Lives(lives);
 
         respawnPointX = transform.position.x;
-        respawnPointY = transform.position.x;
+        respawnPointY = transform.position.y;
 
         gravityScale = rb.gravityScale;
     }

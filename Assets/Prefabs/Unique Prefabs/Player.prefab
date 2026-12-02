@@ -199,7 +199,7 @@ MonoBehaviour:
   JumpSound: {fileID: 8300000, guid: fecf74a8f2519164e84de75fea3994c5, type: 3}
   ShootSound: {fileID: 8300000, guid: d572dd6cbbb227846936ced04fd085f3, type: 3}
   CoinSound: {fileID: 8300000, guid: 425f38380b8cc1b4387dda434481f0b1, type: 3}
-  LivesSound: {fileID: 8300000, guid: 9efdf9149852c6f438dd380c7fd567cf, type: 3}
+  LivesSound: {fileID: 8300000, guid: da452224622259b43b8e1fd469a37f83, type: 3}
   HitSound: {fileID: 8300000, guid: 706648ee76a10f14fbd4c93072d293f8, type: 3}
   graple: {fileID: 2583693722332915390, guid: 33c617a41ac36f04083bb2f3f64cd3cf, type: 3}
   grapleSpawnPoint: {fileID: 7824894662979547973}
