@@ -75,9 +75,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        CollisionCheck();
         CheckInput();
         FlipController();
-        CollisionCheck();
         AnimatorController();
         UIUpdate();
     }
@@ -113,7 +113,7 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
 
-        if (isWallDetected && canWallSlide && !Input.GetKey(KeyCode.Space))
+        if (isWallDetected && canWallSlide && !Input.GetKey(KeyCode.Space) && canMove)
         {
             isWallSliding = true;
             rb.linearVelocity = new Vector2(movingInput * speed, rb.linearVelocity.y * 0.2f);
@@ -136,7 +136,7 @@ public class PlayerController : MonoBehaviour
             AudioSource.Play();
             Jump(JumpForce);
         }
-        else if (Input.GetKeyDown(KeyCode.Space) && isWallSliding && canWallJump)
+        else if (Input.GetKeyDown(KeyCode.Space) && isWallDetected && !isGrounded && canWallJump)
         {
             WallJump();
         }
@@ -153,6 +153,7 @@ public class PlayerController : MonoBehaviour
     public IEnumerator MoveLock(float waitTime)
     {
         canMove = false;
+        isWallSliding = false;
         yield return new WaitForSeconds(waitTime);
         canMove = true;
         if (rb.gravityScale <= 0)
@@ -290,6 +291,9 @@ public class PlayerController : MonoBehaviour
 
     public IEnumerator DyingRoutine()
     {
+        AudioSource.clip = HitSound;
+        AudioSource.Play();
+        
         canMove = false;
         dying = true;
         anim.SetBool("dying", dying);
