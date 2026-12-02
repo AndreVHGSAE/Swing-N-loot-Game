@@ -8,7 +8,7 @@ public class ExtraLife : MonoBehaviour
     {
         if (collision.tag == "Player")
         {
-            collision.gameObject.GetComponent<PlayerController>().lives += value;
+            collision.gameObject.GetComponent<PlayerController>().AddLives(value);
             Destroy(this.gameObject);
         }
     }

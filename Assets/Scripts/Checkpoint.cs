@@ -6,6 +6,7 @@ public class Checkpoint : MonoBehaviour
 {
     public Animator anim;
     PlayerController Player;
+    public AudioSource ActiveSound;
     public bool IsActive = false;
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
@@ -14,6 +15,7 @@ public class Checkpoint : MonoBehaviour
         {
             collision.gameObject.GetComponent<PlayerController>().SetRespawn();
             IsActive = true;
+            ActiveSound.Play();
             anim.SetBool("IsActive", IsActive);
         }
     }

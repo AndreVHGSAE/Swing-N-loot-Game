@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D rb;
     public UIScript UIScript;
 
+    [SerializeField] private AudioSource AudioSource;
+    [SerializeField] private AudioClip JumpSound, ShootSound, CoinSound, LivesSound, HitSound;
+
     public GameObject graple;
     public Transform grapleSpawnPoint;
 
@@ -129,6 +132,8 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
+            AudioSource.clip = JumpSound;
+            AudioSource.Play();
             Jump(JumpForce);
         }
         else if (Input.GetKeyDown(KeyCode.Space) && isWallSliding && canWallJump)
@@ -194,6 +199,9 @@ public class PlayerController : MonoBehaviour
 
     private void WallJump()
     {
+        AudioSource.clip = JumpSound;
+        AudioSource.Play();
+
         Vector2 direction = new Vector2(wallJumpDirection.x * -transform.right.x, wallJumpDirection.y);
 
         rb.linearVelocity = Vector2.zero;
@@ -212,6 +220,9 @@ public class PlayerController : MonoBehaviour
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && energy > 0)
         {
+            AudioSource.clip = ShootSound;
+            AudioSource.Play();
+            
             GameObject temp = Instantiate(graple, grapleSpawnPoint.position, transform.rotation);
             temp.SetActive(true);
             temp.transform.position = grapleSpawnPoint.position;
@@ -295,6 +306,20 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("dying", dying);
         canMove = true;
         transform.position = new Vector3(respawnPointX, respawnPointY, 0);
+    }
+
+    public void AddCoins(int value)
+    {
+        coins += value;
+        AudioSource.clip = CoinSound;
+        AudioSource.Play();
+    }
+
+    public void AddLives(int value)
+    {
+        lives += value;
+        AudioSource.clip = LivesSound;
+        AudioSource.Play();
     }
 
     public void CheckIfGameOver()

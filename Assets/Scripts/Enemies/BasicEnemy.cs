@@ -8,6 +8,7 @@ public class BasicEnemy : MonoBehaviour
     public GameObject Player;
     public Rigidbody2D rb;
     public Animator anim;
+    public AudioSource HitSound;
 
     public int hp = 3;
     public float stunTime = 2;
@@ -114,6 +115,7 @@ public class BasicEnemy : MonoBehaviour
     public virtual void TakeDamage()
     {
         hp--;
+        HitSound.Play();
         stunned = true;
     }
 

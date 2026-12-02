@@ -10,6 +10,9 @@ public class OnOffObstacle : DmgObstacle
     [SerializeField] private float cooldown;
     [SerializeField] private float cooldownTimer;
 
+    [SerializeField] private AudioSource AudioSource;
+    [SerializeField] private AudioClip LaserOnSound, LaserOffSound;
+
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
         if (isWorking)
@@ -35,6 +38,16 @@ public class OnOffObstacle : DmgObstacle
         if (cooldownTimer <= 0)
         {
             isWorking = !isWorking;
+            if (isWorking)
+            {
+                AudioSource.clip = LaserOnSound;
+                AudioSource.Play();
+            }
+            else
+            {
+                AudioSource.clip = LaserOffSound;
+                AudioSource.Play();
+            }
             cooldownTimer = cooldown;
         }
 

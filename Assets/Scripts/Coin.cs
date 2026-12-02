@@ -9,7 +9,7 @@ public class Coin : MonoBehaviour
     {
         if (collision.tag == "Player")
         {
-            collision.gameObject.GetComponent<PlayerController>().coins += value;
+            collision.gameObject.GetComponent<PlayerController>().AddCoins(value);
             Destroy(this.gameObject);
         }
     }
