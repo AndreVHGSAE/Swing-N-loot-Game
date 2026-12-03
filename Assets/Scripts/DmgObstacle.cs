@@ -11,5 +11,10 @@ public class DmgObstacle : MonoBehaviour
         {
             collision.gameObject.GetComponent<PlayerController>().Died();
         }
+        if (collision.tag == "Enemy")
+        {
+            collision.gameObject.GetComponent<BasicEnemy>().TakeDamage();
+            collision.gameObject.GetComponent<ShootingEnemy>().TakeDamage();
+        }
     }
 }

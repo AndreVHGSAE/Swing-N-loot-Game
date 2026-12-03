@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Graple
+  - Enemy
   layers:
   - Default
   - TransparentFX
