@@ -148,6 +148,14 @@ public class PlayerController : MonoBehaviour
                 Shoot();
         }
 
+        if (Input.GetKeyDown(KeyCode.Escape) && Time.timeScale==1)
+        {
+            UIScript.OpenPauseScreen();
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape) && Time.timeScale != 1)
+        {
+            UIScript.ClosePauseScreen();
+        }
     }
 
     public IEnumerator MoveLock(float waitTime)
@@ -219,7 +227,7 @@ public class PlayerController : MonoBehaviour
 
     private void Shoot()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && energy > 0)
+        if (Mouse.current.leftButton.wasPressedThisFrame && energy > 0 && Time.timeScale!=0)
         {
             AudioSource.clip = ShootSound;
             AudioSource.Play();

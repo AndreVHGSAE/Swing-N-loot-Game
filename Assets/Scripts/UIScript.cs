@@ -17,6 +17,8 @@ public class UIScript : MonoBehaviour
     public TMP_Text totalText;
     public TMP_Text RankText;
 
+    public GameObject PauseScreen;
+
     public void Lives(int value)
     {
         lifesText.text = "Lives: " + value;
@@ -49,9 +51,9 @@ public class UIScript : MonoBehaviour
         enemiesScore.text = "Enemies Defeated: " + enemies + " = " + enemiesPoints;
         int totalPoints = livesPoints + coins + enemiesPoints;
         int rank;
-        if (totalPoints > 30)
+        if (totalPoints > 80)
             rank = 1;
-        else if (totalPoints > 20)
+        else if (totalPoints > 60)
             rank = 2;
         else
             rank = 3;
@@ -74,5 +76,17 @@ public class UIScript : MonoBehaviour
                 break;
         }
 
+    }
+
+    public void OpenPauseScreen()
+    {
+        PauseScreen.SetActive(true);
+        Time.timeScale = 0;
+    }
+
+    public void ClosePauseScreen()
+    {
+        Time.timeScale = 1;
+        PauseScreen.SetActive(false);
     }
 }
