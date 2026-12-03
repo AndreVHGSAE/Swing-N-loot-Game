@@ -44,16 +44,16 @@ public class UIScript : MonoBehaviour
     public void WinSequence(int coins, int lives, int enemies)
     {
         WinScreen.SetActive(true);
-        int livesPoints = lives * 3;
+        int livesPoints = lives * 2;
         livesScore.text = "Lives: " + lives + " = " + livesPoints;
         coinScore.text = "Coins: " + coins + " = " + coins;
         int enemiesPoints = enemies * 2;
         enemiesScore.text = "Enemies Defeated: " + enemies + " = " + enemiesPoints;
         int totalPoints = livesPoints + coins + enemiesPoints;
         int rank;
-        if (totalPoints > 80)
+        if (totalPoints > 175)
             rank = 1;
-        else if (totalPoints > 60)
+        else if (totalPoints > 120)
             rank = 2;
         else
             rank = 3;
