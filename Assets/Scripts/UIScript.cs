@@ -51,9 +51,9 @@ public class UIScript : MonoBehaviour
         enemiesScore.text = "Enemies Defeated: " + enemies + " = " + enemiesPoints;
         int totalPoints = livesPoints + coins + enemiesPoints;
         int rank;
-        if (totalPoints > 175)
+        if (totalPoints > 200)
             rank = 1;
-        else if (totalPoints > 120)
+        else if (totalPoints > 160)
             rank = 2;
         else
             rank = 3;

@@ -9,6 +9,7 @@ public class UITittleScript : MonoBehaviour
     public void StartGame()
     {
         SceneManager.LoadScene(1);
+        Time.timeScale = 1;
     }
 
     public void QuitGame()

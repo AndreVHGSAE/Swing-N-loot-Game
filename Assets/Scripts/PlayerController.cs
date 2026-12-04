@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
 
     public float respawnPointX;
     public float respawnPointY;
+    public float iFrames = 1;
 
     public int coins;
     public int lives;
@@ -80,6 +81,8 @@ public class PlayerController : MonoBehaviour
         FlipController();
         AnimatorController();
         UIUpdate();
+        if (iFrames >= 0)
+        iFrames -= Time.deltaTime;
     }
 
     private void UIUpdate()
@@ -289,7 +292,7 @@ public class PlayerController : MonoBehaviour
 
     public void Died()
     {
-        if (!dying)
+        if (!dying && iFrames <= 0)
         {
             lives--;
             UIScript.Lives(lives);
@@ -317,7 +320,10 @@ public class PlayerController : MonoBehaviour
         dying = false;
         anim.SetBool("dying", dying);
         canMove = true;
+        iFrames = 1;
         transform.position = new Vector3(respawnPointX, respawnPointY, 0);
+        rb.linearVelocity = Vector2.zero;
+
     }
 
     public void AddCoins(int value)

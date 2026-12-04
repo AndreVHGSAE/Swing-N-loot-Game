@@ -15,6 +15,8 @@ public class BasicEnemy : MonoBehaviour
     public float stunTimeCounter =0;
     public bool stunned = false;
     public bool knockedOut = false;
+    public float DespawnTime = 5;
+    public float DespawnTimeCounter = 0;
 
     [Header("Move info")]
     [SerializeField] public float moveSpeed;
@@ -74,6 +76,9 @@ public class BasicEnemy : MonoBehaviour
                 Player.gameObject.GetComponent<PlayerController>().defeatedEnemies++;
             knockedOut = true;
             anim.SetBool("knockedOut", knockedOut);
+            DespawnTimeCounter += Time.deltaTime;
+            if (DespawnTimeCounter >= DespawnTime)
+                Destroy(this.gameObject);
         }
     }
 
