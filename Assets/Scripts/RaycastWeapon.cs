@@ -3,18 +3,28 @@ using UnityEngine;
 public class RaycastWeapon : MonoBehaviour
 {
     public Transform RayWeapon;
-    void Start()
-    {
-        
-    }
+    public float distance = 5;
+    public LayerMask EnemyLayer;
+    public float CooldownTimer = 0;
 
-    // Update is called once per frame
     void Update()
     {
-        RaycastHit2D Hit = Physics2D.Raycast(RayWeapon.position, Vector2.right, 10);
-        if (Hit.collider.CompareTag("Enemy") && Input.GetKeyDown(KeyCode.S))
+        if (CooldownTimer >= 0)
+            CooldownTimer -= Time.deltaTime;
+        if (Input.GetKeyDown(KeyCode.S) && CooldownTimer <= 0)
         {
-            Hit.collider.transform.GetComponent<EnemyHitbox>().EnemyBasic.TakeDamage();
+            RaycastHit2D Hit = Physics2D.Raycast(RayWeapon.position, Vector2.right, distance, EnemyLayer);
+            if (Hit.collider.TryGetComponent(out EnemyHitbox Enemy))
+            {
+                Enemy.EnemyBasic.TakeDamage();
+                CooldownTimer = 5;
+            }
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(RayWeapon.position, (Vector2)(RayWeapon.position)+Vector2.right * distance);
     }
 }

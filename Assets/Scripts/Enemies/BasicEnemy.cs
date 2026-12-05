@@ -119,9 +119,12 @@ public class BasicEnemy : MonoBehaviour
 
     public virtual void TakeDamage()
     {
-        hp--;
-        HitSound.Play();
-        stunned = true;
+        if (!stunned)
+        {
+            hp--;
+            HitSound.Play();
+            stunned = true;
+        }
     }
 
     public virtual void Flip()
