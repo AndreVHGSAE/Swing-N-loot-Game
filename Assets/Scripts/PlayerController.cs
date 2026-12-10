@@ -296,6 +296,7 @@ public class PlayerController : MonoBehaviour
         {
             lives--;
             UIScript.Lives(lives);
+            UIScript.ClosePauseScreen();
             StartCoroutine(DyingRoutine());
         }
     }
@@ -344,8 +345,7 @@ public class PlayerController : MonoBehaviour
     {
         if (lives <= 0)
         {
-            //Time.timeScale = 0;
-            SceneManager.LoadScene(0);
+            UIScript.ActivateDeathScreen();
         }
     }
 

@@ -15,9 +15,25 @@ public class EnergyRegain : MonoBehaviour
     {
         if (collision.tag == "Player" && !isGone)
         {
-            collision.gameObject.GetComponent<PlayerController>().energy += value;
-            CollectAudio.Play();
-            isGone = true;
+            if (collision.gameObject.GetComponent<PlayerController>().energy != 1)
+            {
+                collision.gameObject.GetComponent<PlayerController>().energy = 1;
+                CollectAudio.Play();
+                isGone = true;
+            }
+        }
+    }
+
+    protected virtual void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.tag == "Player" && !isGone)
+        {
+            if (collision.gameObject.GetComponent<PlayerController>().energy != 1)
+            {
+                collision.gameObject.GetComponent<PlayerController>().energy = 1;
+                CollectAudio.Play();
+                isGone = true;
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
@@ -18,6 +19,12 @@ public class UIScript : MonoBehaviour
     public TMP_Text RankText;
 
     public GameObject PauseScreen;
+    public GameObject DeathScreen;
+
+    public Slider VolumeSlider;
+    public AudioSource VolumeSource;
+
+    public bool menuLock;
 
     public void Lives(int value)
     {
@@ -43,6 +50,7 @@ public class UIScript : MonoBehaviour
 
     public void WinSequence(int coins, int lives, int enemies)
     {
+        menuLock = true;
         WinScreen.SetActive(true);
         int livesPoints = lives * 2;
         livesScore.text = "Lives: " + lives + " = " + livesPoints;
@@ -51,9 +59,9 @@ public class UIScript : MonoBehaviour
         enemiesScore.text = "Enemies Defeated: " + enemies + " = " + enemiesPoints;
         int totalPoints = livesPoints + coins + enemiesPoints;
         int rank;
-        if (totalPoints > 325)
+        if (totalPoints > 400)
             rank = 1;
-        else if (totalPoints > 250)
+        else if (totalPoints > 350)
             rank = 2;
         else
             rank = 3;
@@ -80,13 +88,31 @@ public class UIScript : MonoBehaviour
 
     public void OpenPauseScreen()
     {
-        PauseScreen.SetActive(true);
-        Time.timeScale = 0;
+        if (!menuLock)
+        {
+            PauseScreen.SetActive(true);
+            Time.timeScale = 0;
+        }
     }
 
     public void ClosePauseScreen()
     {
-        Time.timeScale = 1;
-        PauseScreen.SetActive(false);
+        if (!menuLock)
+        {
+            Time.timeScale = 1;
+            PauseScreen.SetActive(false);
+        }
+    }
+
+    public void Update()
+    {
+        VolumeSource.volume = VolumeSlider.value;
+    }
+
+    public void ActivateDeathScreen()
+    {
+        menuLock = true;
+        DeathScreen.SetActive(true);
+        Time.timeScale = 0;
     }
 }

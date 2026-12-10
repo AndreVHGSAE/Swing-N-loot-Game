@@ -274,11 +274,13 @@ MonoBehaviour:
   rb: {fileID: 533288958132673360}
   anim: {fileID: 1852696480003434908}
   HitSound: {fileID: -6583531368846064280}
-  hp: 3
+  hp: 2
   stunTime: 2
   stunTimeCounter: 0
   stunned: 0
   knockedOut: 0
+  DespawnTime: 5
+  DespawnTimeCounter: 0
   moveSpeed: 3
   idleTime: 2
   idleTimeCounter: 0

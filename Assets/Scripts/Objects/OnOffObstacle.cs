@@ -24,6 +24,17 @@ public class OnOffObstacle : DmgObstacle
         }
     }
 
+    protected void OnTriggerExit2D(Collider2D collision)
+    {
+        if (isWorking)
+        {
+            if (collision.tag == "Player")
+            {
+                collision.gameObject.GetComponent<PlayerController>().Died();
+            }
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

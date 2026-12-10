@@ -14,7 +14,6 @@ public class DmgObstacle : MonoBehaviour
         if (collision.tag == "Enemy")
         {
             collision.gameObject.GetComponent<BasicEnemy>().TakeDamage();
-            collision.gameObject.GetComponent<ShootingEnemy>().TakeDamage();
         }
     }
 }
